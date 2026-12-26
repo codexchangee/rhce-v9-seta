@@ -236,7 +236,7 @@ systemctl enable --now httpd
 ###########################################
 
 GITHUB_USER="codexchangee"
-GITHUB_REPO="rhce10-lab-setup"
+GITHUB_REPO="rhce-v9-seta"
 GITHUB_BRANCH="main"
 
 URL="https://github.com/${GITHUB_USER}/${GITHUB_REPO}/archive/refs/heads/${GITHUB_BRANCH}.tar.gz"
@@ -317,32 +317,6 @@ find "$EXTRACTED/files" \
     -exec cp {} /var/www/html/files/ \;
 
 
-###########################################
-# COPY RHEL SYSTEM ROLES DIRECTORY
-###########################################
-
-echo "Copying RHEL System Roles directory..."
-
-if [ ! -d "$EXTRACTED/files/rhel-system-roles" ]; then
-
-    echo "ERROR:"
-    echo "$EXTRACTED/files/rhel-system-roles"
-    echo "does not exist."
-
-    exit 1
-
-fi
-
-cp -a \
-    "$EXTRACTED/files/rhel-system-roles" \
-    /var/www/html/files/
-
-cp -a \
-    "$EXTRACTED/files/rhel-system-roles/." \
-    /var/www/html/index/rhel-system-roles/
-
-echo "RHEL System Roles copied successfully."
-
 
 ###########################################
 # APACHE PERMISSIONS
@@ -370,158 +344,6 @@ semanage fcontext -a \
     2>/dev/null || true
 
 restorecon -Rv /var/www/html
-
-
-###########################################
-# LOCAL GIT SETUP
-###########################################
-
-echo "======================================="
-echo "SETTING UP LOCAL GIT"
-echo "======================================="
-
-
-###########################################
-# CREATE ANSIBLE DIRECTORY
-###########################################
-
-echo "Creating /home/student/ansible..."
-
-mkdir -p /home/student/ansible
-
-chown -R student:student /home/student/ansible
-
-
-###########################################
-# CREATE LOCAL BARE GIT REPOSITORY
-###########################################
-
-echo "Creating local Git bare repository..."
-
-mkdir -p /home/student/git
-
-chown -R student:student /home/student/git
-
-if [ ! -f /home/student/git/ansible.git/HEAD ]; then
-
-    runuser -u student -- \
-        git init --bare /home/student/git/ansible.git
-
-fi
-
-
-###########################################
-# INITIALIZE WORKING GIT REPOSITORY
-###########################################
-
-if [ ! -d /home/student/ansible/.git ]; then
-
-    echo "Initializing /home/student/ansible..."
-
-    runuser -u student -- \
-        git -C /home/student/ansible init
-
-fi
-
-
-###########################################
-# GIT IDENTITY
-###########################################
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    config user.name "student"
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    config user.email "student@lab.example.com"
-
-
-###########################################
-# CONFIGURE LOCAL GIT REMOTE
-###########################################
-
-echo "Configuring local Git remote..."
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    remote remove origin 2>/dev/null || true
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    remote add origin \
-    /home/student/git/ansible.git
-
-
-###########################################
-# CREATE TEST FILE
-###########################################
-
-echo "Creating Git test file..."
-
-runuser -u student -- \
-    bash -c \
-    'echo "# RHEL RHCE Practice Lab" > /home/student/ansible/README.md'
-
-
-###########################################
-# ADD TEST FILE
-###########################################
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    add README.md
-
-
-###########################################
-# INITIAL COMMIT
-###########################################
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    commit \
-    -m "Initial lab repository"
-
-
-###########################################
-# SET MAIN BRANCH
-###########################################
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    branch -M main
-
-
-###########################################
-# PUSH TO LOCAL BARE REPOSITORY
-###########################################
-
-echo "Testing Git push..."
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    push -u origin main
-
-
-###########################################
-# VERIFY GIT
-###########################################
-
-echo "Verifying Git..."
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    status
-
-echo ""
-
-runuser -u student -- \
-    git -C /home/student/ansible \
-    remote -v
-
-echo ""
-
-echo "Git setup completed successfully."
 
 
 ###########################################
