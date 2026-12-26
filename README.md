@@ -1,6 +1,6 @@
-# 🧪 RHCE RHEL 10 Practice Lab Auto Setup
+# 🧪 RHCE RHEL 9 Practice Lab Auto Setup for SET A
 
-This repository provides a fully automated setup for an *RHCE RHEL 10 practice lab*.
+This repository provides a fully automated setup for an *RHCE RHEL 9 practice lab*.
 
 The setup script configures the required lab nodes, installs the required packages and Ansible collection, creates the `admin` user, deploys the RHCE practice papers and lab files, configures Apache, and prepares the local Git environment.
 
