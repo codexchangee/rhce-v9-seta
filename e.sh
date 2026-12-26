@@ -236,7 +236,7 @@ systemctl enable --now httpd
 ###########################################
 
 GITHUB_USER="codexchangee"
-GITHUB_REPO="rhce-v10-seta"
+GITHUB_REPO="rhce-v9-seta"
 GITHUB_BRANCH="main"
 
 URL="https://github.com/${GITHUB_USER}/${GITHUB_REPO}/archive/refs/heads/${GITHUB_BRANCH}.tar.gz"
