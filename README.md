@@ -17,5 +17,5 @@ After entering the script enter the student password : student
 *Remember run this scipt with student user only*
 
 ```bash
-curl -L https://raw.githubusercontent.com/codexchangee/rhce10-lab-setup/main/e.sh | sudo bash
+curl -L https://raw.githubusercontent.com/codexchangee/rhce-v9-seta/main/e.sh | sudo bash
 
