@@ -400,10 +400,6 @@ xdg-open http://localhost 2>/dev/null || true
 
 xdg-open http://localhost/files 2>/dev/null || true
 
-
-
-cd /home/student/ansible
-
 ansible-galaxy collection install ansible.posix
 
 ###########################################
