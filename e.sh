@@ -236,7 +236,7 @@ systemctl enable --now httpd
 ###########################################
 
 GITHUB_USER="codexchangee"
-GITHUB_REPO="rhce10-lab-setup"
+GITHUB_REPO="rhce-v10-seta"
 GITHUB_BRANCH="main"
 
 URL="https://github.com/${GITHUB_USER}/${GITHUB_REPO}/archive/refs/heads/${GITHUB_BRANCH}.tar.gz"
@@ -291,7 +291,6 @@ echo "Setting up web content..."
 rm -rf /var/www/html/*
 
 mkdir -p /var/www/html/files
-mkdir -p /var/www/html/index/rhel-system-roles
 
 
 ###########################################
@@ -579,7 +578,7 @@ xdg-open http://localhost 2>/dev/null || true
 
 xdg-open http://localhost/files 2>/dev/null || true
 
-xdg-open http://localhost/files/rhel-system-roles/ 2>/dev/null || true
+
 
 cd /home/student/ansible
 
@@ -599,14 +598,5 @@ echo "http://localhost"
 echo ""
 echo "Lab Files:"
 echo "http://localhost/files"
-echo ""
-echo "RHEL System Roles:"
-echo "http://localhost/files/rhel-system-roles/"
-echo ""
-echo "Git working directory:"
-echo "/home/student/ansible"
-echo ""
-echo "Git local repository:"
-echo "/home/student/git/ansible.git"
 echo ""
 echo "======================================="
