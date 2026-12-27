@@ -171,15 +171,6 @@ done
 
 
 ###########################################
-# INSTALL ANSIBLE COLLECTION
-###########################################
-
-echo "Installing ansible.posix..."
-
-ansible-galaxy collection install ansible.posix
-
-
-###########################################
 # CREATE ADMIN USER ON ALL NODES
 ###########################################
 
@@ -388,6 +379,14 @@ EOF
 ###########################################
 
 rm -rf "$WORKDIR"
+
+###########################################
+# INSTALL ANSIBLE COLLECTION
+###########################################
+
+echo "Installing ansible.posix..."
+
+ansible-galaxy collection install ansible.posix
 
 
 ###########################################
