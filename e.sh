@@ -373,6 +373,42 @@ yum remove -y nginx
 
 EOF
 
+###########################################
+# INSTALL OFFLINE ANSIBLE POSIX COLLECTION
+###########################################
+
+echo "Installing Ansible POSIX collection..."
+
+POSIX_FILE="$EXTRACTED/files/ansible-posix-1.5.1.tar.gz"
+
+COLLECTION_PATH="/usr/share/ansible/collections/ansible_collections/ansible/posix"
+
+if [ -f "$POSIX_FILE" ]; then
+
+    mkdir -p "$COLLECTION_PATH"
+
+    tar -xzf "$POSIX_FILE" -C "$COLLECTION_PATH"
+
+    echo "Ansible POSIX 1.5.1 installed successfully."
+
+else
+
+    echo "ERROR: ansible-posix-1.5.1.tar.gz not found!"
+
+    exit 1
+
+fi
+
+###########################################
+# VERIFY FIREWALLD MODULE
+###########################################
+
+if [ -f "$COLLECTION_PATH/plugins/modules/firewalld.py" ]; then
+    echo "SUCCESS: Firewalld module installed."
+else
+    echo "ERROR: Firewalld module missing!"
+    exit 1
+fi
 
 ###########################################
 # CLEANUP
